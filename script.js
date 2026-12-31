@@ -1,4 +1,4 @@
-/* A Letter for You — 2027 · v2.0.0 · static/local-only */
+/* A Letter for You — 2027 · v2.1.0 · static/local-only */
 const STORE_KEY='letter2027_state_v2';
 const DATA_KEY='letter2027_data_v2';
 const DEFAULT_DATA={
