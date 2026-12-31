@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f19">
+  <title>A Letter for You — New Year 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div><div class="glow glow-one"></div><div class="glow glow-two"></div>
+    <div class="tree tree-left">✦</div><div class="tree tree-right">✦</div>
+    <div id="snow"></div>
+  </div>
+
+  <main class="app">
+    <section id="welcome" class="screen welcome-screen">
+      <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+      <h1>Happy <span>New Year</span></h1>
+      <p class="intro">Кажется, для тебя кое-что приготовили.</p>
+      <form id="name-form" class="glass-panel">
+        <label class="sr-only" for="name-input">Ваше имя</label>
+        <input id="name-input" maxlength="32" autocomplete="given-name" placeholder="Напишите своё имя..." required>
+        <button class="gold-button" type="submit">Продолжить <span>→</span></button>
+        <p class="hint">Только имя или привычное прозвище</p>
+      </form>
+      <div class="signature">made with a little holiday magic</div>
+    </section>
+
+    <section id="delivery" class="screen delivery-screen hidden" aria-live="polite">
+      <div class="eyebrow">ONE SPECIAL DELIVERY</div>
+      <h2 id="delivery-title">Для тебя кое-что доставили</h2>
+      <p id="delivery-subtitle" class="muted">Кажется, это письмо ждёт именно тебя.</p>
+      <div id="arrival-stage" class="arrival-stage">
+        <div id="courier" class="courier" aria-hidden="true">🌀</div>
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
+          <div class="env-back"></div><div class="env-letter-peek"></div>
+          <div class="env-front"></div><div class="env-flap"></div>
+          <div class="wax">✦</div>
+        </div>
+      </div>
+      <div id="interaction-hint" class="interaction-hint">Нажми на конверт, чтобы начать.</div>
+      <div id="open-controls" class="open-controls hidden">
+        <button id="open-button" class="gold-button" type="button">Открыть конверт</button>
+        <button id="tear-button" class="text-button" type="button">Порвать печать</button>
+      </div>
+    </section>
+
+    <section id="card-screen" class="screen card-screen hidden">
+      <div class="eyebrow">DELIVERED WITH WARMTH</div>
+      <h2>Кажется, это для тебя</h2>
+      <p class="muted">Потяни открытку вверх, чтобы достать её.</p>
+      <div class="card-scene">
+        <div id="greeting-card" class="greeting-card" role="button" tabindex="0" aria-label="Извлечь открытку">
+          <div class="card-art">
+            <div class="star">✦</div>
+            <div class="card-tree">♠</div>
+            <div class="card-title">С Новым<br>годом!</div>
+            <div class="card-year">2027</div>
+            <div class="card-snow">✧　·　✦　·　✧</div>
+          </div>
+          <div class="card-pull">ПОТЯНИ ВВЕРХ ↑</div>
+        </div>
+      </div>
+      <button id="extract-button" class="gold-button" type="button">Извлечь открытку</button>
+    </section>
+
+    <section id="letter-screen" class="screen letter-screen hidden">
+      <div class="eyebrow">A MESSAGE JUST FOR YOU</div>
+      <article class="letter">
+        <div class="letter-top">✦ &nbsp; 2027 &nbsp; ✦</div>
+        <h2 id="letter-heading">С Новым годом!</h2>
+        <p id="letter-body"></p>
+        <div class="letter-sign">Обнимаю,<br><span>твой друг</span></div>
+        <div class="letter-footer">MAKE THIS YEAR YOURS</div>
+      </article>
+      <button id="restart-button" class="text-button restart" type="button">Начать сначала ↺</button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
