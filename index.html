@@ -1,84 +1,111 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090f19">
-  <title>A Letter for You — New Year 2027</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07131c"><meta name="description" content="Небольшое новогоднее письмо, приготовленное специально для тебя.">
+  <title>A Letter for You — 2027</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="moon"></div><div class="glow glow-one"></div><div class="glow glow-two"></div>
-    <div class="tree tree-left">✦</div><div class="tree tree-right">✦</div>
-    <div id="snow"></div>
+  <div class="world" id="world" aria-hidden="true">
+    <div class="aurora aurora-a"></div><div class="aurora aurora-b"></div>
+    <div class="moon"></div><div class="forest forest-back"></div><div class="forest forest-front"></div>
+    <div class="main-tree"><div class="tree-star"></div><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="tree-layer l4"></div><div class="tree-trunk"></div><div class="tree-lights" id="tree-lights"></div></div>
+    <div class="snow" id="snow"></div><div class="vignette"></div>
   </div>
-
-  <main class="app">
-    <section id="welcome" class="screen welcome-screen">
-      <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
-      <h1>Happy <span>New Year</span></h1>
-      <p class="intro">Кажется, для тебя кое-что приготовили.</p>
-      <form id="name-form" class="glass-panel">
-        <label class="sr-only" for="name-input">Ваше имя</label>
-        <input id="name-input" maxlength="32" autocomplete="given-name" placeholder="Напишите своё имя..." required>
-        <button class="gold-button" type="submit">Продолжить <span>→</span></button>
-        <p class="hint">Только имя или привычное прозвище</p>
+  <main class="app" id="app">
+    <section class="screen welcome" id="welcome">
+      <div class="brand-mark"><span></span><span></span><span></span></div>
+      <p class="eyebrow">A SMALL NEW YEAR SURPRISE</p>
+      <h1>Кажется,<br><em>это для тебя.</em></h1>
+      <p class="welcome-copy">Я кое-что приготовил. Осталось только узнать, кому адресовано письмо.</p>
+      <form class="name-panel" id="name-form">
+        <label class="sr-only" for="name-input">Твоё имя</label>
+        <input id="name-input" name="name" maxlength="32" autocomplete="given-name" placeholder="Напишите своё имя..." required>
+        <button class="continue-button" type="submit" aria-label="Продолжить"><span>Продолжить</span><b>↗</b></button>
       </form>
-      <div class="signature">made with a little holiday magic</div>
+      <p class="privacy-note">Одно письмо. Один раз. Только для тебя.</p>
+      <div class="bottom-note">NEW YEAR · 2027</div>
     </section>
 
-    <section id="delivery" class="screen delivery-screen hidden" aria-live="polite">
-      <div class="eyebrow">ONE SPECIAL DELIVERY</div>
-      <h2 id="delivery-title">Для тебя кое-что доставили</h2>
-      <p id="delivery-subtitle" class="muted">Кажется, это письмо ждёт именно тебя.</p>
-      <div id="arrival-stage" class="arrival-stage">
-        <div id="courier" class="courier" aria-hidden="true">🌀</div>
-        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
-          <div class="env-back"></div><div class="env-letter-peek"></div>
-          <div class="env-front"></div><div class="env-flap"></div>
-          <div class="wax">✦</div>
-        </div>
-      </div>
-      <div id="interaction-hint" class="interaction-hint">Нажми на конверт, чтобы начать.</div>
-      <div id="open-controls" class="open-controls hidden">
-        <button id="open-button" class="gold-button" type="button">Открыть конверт</button>
-        <button id="tear-button" class="text-button" type="button">Порвать печать</button>
-      </div>
-    </section>
-
-    <section id="card-screen" class="screen card-screen hidden">
-      <div class="eyebrow">DELIVERED WITH WARMTH</div>
-      <h2>Кажется, это для тебя</h2>
-      <p class="muted">Потяни открытку вверх, чтобы достать её.</p>
-      <div class="card-scene">
-        <div id="greeting-card" class="greeting-card" role="button" tabindex="0" aria-label="Извлечь открытку">
-          <div class="card-art">
-            <div class="star">✦</div>
-            <div class="card-tree">♠</div>
-            <div class="card-title">С Новым<br>годом!</div>
-            <div class="card-year">2027</div>
-            <div class="card-snow">✧　·　✦　·　✧</div>
+    <section class="screen delivery hidden" id="delivery" aria-live="polite">
+      <p class="eyebrow">A VERY SPECIAL DELIVERY</p><h2 id="delivery-title">Письмо уже в пути</h2><p class="subcopy" id="delivery-subtitle">Кажется, его доставят прямо сюда.</p>
+      <div class="delivery-stage" id="delivery-stage">
+        <div class="courier-scene" id="courier-scene"></div>
+        <div class="envelope-wrap" id="envelope-wrap">
+          <div class="envelope-shadow"></div>
+          <div class="envelope" id="envelope">
+            <div class="env-paper"></div><div class="env-back"></div><div class="env-letter"></div>
+            <div class="env-front-left"></div><div class="env-front-right"></div><div class="env-front-bottom"></div>
+            <div class="env-flap"></div><div class="wax-seal"><span>✦</span></div>
+            <div class="env-stamp">A / 27</div>
           </div>
-          <div class="card-pull">ПОТЯНИ ВВЕРХ ↑</div>
         </div>
       </div>
-      <button id="extract-button" class="gold-button" type="button">Извлечь открытку</button>
+      <p class="stage-hint" id="delivery-hint">Курьер уже рядом…</p>
+      <div class="sonya-check hidden" id="sonya-check">
+        <p id="sonya-question">Стоп, погоди, какая Соня? 🤔<br>Где мы виделись последний раз?</p>
+        <input id="sonya-answer" maxlength="100" placeholder="Напиши пару слов…" autocomplete="off">
+        <button class="continue-button" id="sonya-submit" type="button"><span>Ответить</span><b>↗</b></button>
+      </div>
+      <div class="open-panel hidden" id="open-panel">
+        <div class="method-heading"><span class="tiny-star">✦</span><span id="method-title">Печать ждёт твоего прикосновения</span></div>
+        <p class="method-instruction" id="method-instruction"></p>
+        <div class="interaction-zone" id="interaction-zone" aria-label="Интерактивное открытие конверта">
+          <div class="gesture-track" id="gesture-track"></div>
+          <div class="gesture-object" id="gesture-object"></div>
+          <div class="gesture-progress"><span id="gesture-progress"></span></div>
+        </div>
+        <p class="gesture-caption" id="gesture-caption">Используй мышь или палец</p>
+      </div>
     </section>
 
-    <section id="letter-screen" class="screen letter-screen hidden">
-      <div class="eyebrow">A MESSAGE JUST FOR YOU</div>
-      <article class="letter">
-        <div class="letter-top">✦ &nbsp; 2027 &nbsp; ✦</div>
-        <h2 id="letter-heading">С Новым годом!</h2>
-        <p id="letter-body"></p>
-        <div class="letter-sign">Обнимаю,<br><span>твой друг</span></div>
-        <div class="letter-footer">MAKE THIS YEAR YOURS</div>
+    <section class="screen card-screen hidden" id="card-screen">
+      <p class="eyebrow">A LITTLE KEEPSAKE FOR YOU</p><h2>Твоё новогоднее письмо</h2><p class="subcopy">Открытка уже внутри. Потяни её вверх, чтобы достать.</p>
+      <div class="card-stage" id="card-stage">
+        <div class="card-sleeve"></div>
+        <div class="postcard" id="postcard" tabindex="0" role="button" aria-label="Потяни открытку вверх">
+          <div class="postcard-edge"></div><div class="postcard-art" id="postcard-art"></div>
+          <div class="postcard-front-copy"><span class="postcard-kicker">A WISH FOR YOU</span><strong>С Новым<br>годом!</strong><small>2027</small></div>
+          <div class="pull-tab"><span>ПОТЯНИ ВВЕРХ</span><b>↑</b></div>
+        </div>
+      </div>
+      <p class="gesture-caption" id="card-hint">Зажми открытку и потяни вверх</p>
+    </section>
+
+    <section class="screen reveal-screen hidden" id="reveal-screen">
+      <p class="eyebrow">ONE LAST LITTLE THING</p><h2>Открой открытку</h2><p class="subcopy">Потяни за нижний край или проведи по открытке в сторону.</p>
+      <div class="flip-stage" id="flip-stage">
+        <div class="flip-card" id="flip-card" tabindex="0" role="button" aria-label="Открыть открытку">
+          <div class="flip-face flip-front" id="flip-front"></div>
+          <div class="flip-face flip-inside"><div class="inside-frame"><span class="inside-spark">✦</span><strong>Для тебя</strong><small>С теплом в новом году</small><span class="inside-line"></span><span class="inside-year">2027</span></div></div>
+        </div>
+        <div class="flip-pull" id="flip-pull">ПОТЯНИ ЗА КРАЙ <span>↗</span></div>
+      </div>
+      <p class="gesture-caption" id="flip-hint">Можно потянуть мышью или пальцем</p>
+    </section>
+
+    <section class="screen letter-screen hidden" id="letter-screen">
+      <p class="eyebrow">A MESSAGE JUST FOR YOU</p>
+      <article class="letter-paper" id="letter-paper">
+        <div class="letter-ornament top-ornament">✦　✧　✦</div><div class="letter-meta">A LETTER FOR YOU <span>·</span> 2027</div>
+        <h2 id="letter-heading">С Новым годом!</h2><div class="letter-rule"></div>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-sign" id="letter-sign"></div>
+        <div class="letter-ornament bottom-ornament">✧　✦　✧</div>
       </article>
-      <button id="restart-button" class="text-button restart" type="button">Начать сначала ↺</button>
+      <p class="final-note">Это письмо останется здесь. С Новым годом! ✨</p>
     </section>
   </main>
-  <div id="toast" class="toast" role="status"></div>
+
+  <aside class="admin-panel hidden" id="admin-panel" aria-label="Локальная панель управления">
+    <div class="admin-head"><div><small>LOCAL EDITOR</small><h2>Управление поздравлениями</h2></div><button id="admin-close" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+    <p class="admin-warning">Изменения сохраняются только в этом браузере. Для публикации экспортируй JSON и обнови файл greetings.json в репозитории. Панель скрыта, но не защищена паролем.</p>
+    <div class="admin-actions"><button id="export-json" type="button">Экспорт JSON</button><button id="import-json" type="button">Импорт JSON</button><input id="json-file" type="file" accept="application/json" hidden></div>
+    <div class="admin-list" id="admin-list"></div>
+    <div class="admin-editor"><h3>Добавить / изменить человека</h3><input id="edit-id" placeholder="ID (например, lisa)"/><input id="edit-names" placeholder="Имена и варианты через запятую"/><input id="edit-role" placeholder="Кто этот человек?"/><input id="edit-category" placeholder="Категория шаблона (например, friend)"/><textarea id="edit-text" rows="6" placeholder="Авторское поздравление (необязательно)"></textarea><button id="save-person" type="button">Сохранить запись</button></div><div class="admin-editor"><h3>Универсальные фрагменты</h3><label>Начала — по одному на строку<textarea id="generic-openings" rows="4"></textarea></label><label>Основные пожелания<textarea id="generic-middle" rows="5"></textarea></label><label>Завершения<textarea id="generic-endings" rows="4"></textarea></label><label>Подписи<textarea id="generic-signs" rows="3"></textarea></label><button id="save-generic" type="button">Сохранить шаблоны</button></div>
+    <button class="admin-reset" id="reset-data" type="button">Сбросить локальные изменения</button>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
 </body>
 </html>

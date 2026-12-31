@@ -1,154 +1,88 @@
-// A Letter for You — local-only GitHub Pages prototype
-// Demo names and greeting templates are intentionally editable here.
-
-const PEOPLE = [
-  { id: "sonya", names: ["Соня", "София", "Софа", "Софийка"], role: "близкая подруга", text: "Сонь, с Новым годом! ❤️\n\nПусть этот год принесёт тебе побольше моментов, от которых действительно тепло на душе, классных возможностей и поводов собой гордиться. Желаю, чтобы рядом были свои люди, планы сбывались, а всякая ерунда обходила стороной. Спасибо, что ты есть в моей жизни. Ты мне правда как сестра. Обнимаю!" },
-  { id: "pavel", names: ["Павел", "Паша", "Павлик", "Пашка", "Павлуша"], role: "друг", text: "Паш, с Новым годом, дружище! Желаю, чтобы в новом году всё складывалось как надо: деньги водились, планы не оставались только планами, а поводов для хороших новостей было побольше. Держи свой курс и не теряйся!" },
-  { id: "anton", names: ["Антон", "Антох", "Антоха", "Тоха"], role: "давний друг", text: "Антох, с Новым годом, дружище! Давно не виделись, надо бы это исправлять. Желаю тебе побольше крутых возможностей, хороших людей рядом и движухи, которая приносит удовольствие. Пусть год будет удачным, без лишней суеты. Не пропадай, легенда!" }
+/* A Letter for You — 2027 · v2.0.0 · static/local-only */
+const STORE_KEY='letter2027_state_v2';
+const DATA_KEY='letter2027_data_v2';
+const DEFAULT_DATA={
+  people:[
+    {id:'sonya_piter',names:['Соня','София','Софа','Сонечка','Софийка'],role:'близкая подруга из Петербурга',category:'friend',text:'Сонечка, с Новым годом тебя!! 🎉🎉\n\nВот и наступил 2027, а мы с тобой уже сколько лет знакомы, ничего себе)) Я очень рад, что мы когда-то познакомились и до сих пор так хорошо общаемся. Надеюсь, ещё много-много лет будем друг друга поздравлять и видеться, а то Питер, конечно, не за углом находится 😁\n\nЖелаю тебе, чтобы в колледже всё получалось, учёба не выносила мозг, а с Матюшей у вас всегда всё было хорошо, поменьше разногласий и побольше приятных моментов вместе ❤️\n\nНу и куда же без самого важного: ДЕНЕГ МНОГААА! На новые луки, покупочки, поездочки и вообще на всё, что твоей душе угодно. А ещё побольше интересных поездок, в том числе на F1, чтобы было что вспомнить и чем похвастаться))\n\nНе болей, не расстраивайся по пустякам, почаще улыбайся и пусть в этом году будет побольше поводов для радости! Ценю тебя и сильно люблю, обнимаю!! 🤗❤️'},
+    {id:'yura',names:['Юра','Юрий','Юр'],role:'друг',category:'friend',text:'Юр, с Новым годом тебя!! 🎉🎉\n\nЖелаю тебе, чтобы в новом году всё складывалось как надо, в учёбе и вообще по жизни всё получалось, здоровья побольше, денег, конечно, тоже не помешает, и чтобы никаких лишних проблем не появлялось.\n\nНадеюсь, этим летом всё-таки доберёмся до Минска, а впереди нас ждёт ещё куча интересных поездок, приключений и историй, которые потом будем вспоминать))\n\nТы отличный человек, и я всегда рад провести с тобой время. Если что, знай, что я всегда поддержу и помогу, чем смогу!\n\nНе болей, не пропадай и хорошенько отмечай! С Новым годом!! 🥳🎄'},
+    {id:'dima',names:['Дима','Дмитрий','Димка'],role:'одногруппник и друг',category:'friend',text:'Димка, с Новым годом тебя!! 🎉🎉\n\nЖелаю тебе в новом году побольше денег, чтобы ни в чём себе не отказывать, поменьше проблем как в жизни, так и с учёбой, чтобы всё получалось и никакие зачёты с экзаменами не выносили мозг))\n\nНу и самое главное, пора бы уже найти себе хорошую девушку, а то сколько можно, хехехе 😁\n\nОтдельно желаю, чтобы в новом году было побольше поводов собраться нашей компанией, посидеть и отдохнуть.\n\nС праздником тебя! Чтобы вокруг было побольше щеглов и очкошников, денег поменьше не становилось, а проблем вообще не было!! 🥳🎄'},
+    {id:'lekha',names:['Лёха','Леха','Алексей'],role:'друг',category:'friend',text:'Лёха, с Новым годом тебя!! 🎉🎉\n\nЖелаю тебе в новом году побольше денег, здоровья и поменьше проблем, чтобы в унике всё было хорошо, оценки сами каким-то чудом появлялись, а учёба не мешала твоему привычному режиму сна по два часа и задротству до трёх ночи, ахахах 😁\n\nЖелаю, чтобы Паджерик не доставлял лишних хлопот и не просил денег чаще, чем ты сам их зарабатываешь, а в Клешке побольше побед, хотя ник Очкошник ты теперь, видимо, уже не сможешь сменить))\n\nС праздником тебя, Щегол! Чтобы денег было много, проблем мало, а удача всегда была на твоей стороне!! 🥳🎄'},
+    {id:'artem',names:['Артём','Артем'],role:'друг и одногруппник',category:'friend',text:'Артём, с Новым годом тебя!! 🎉🎉\n\nЖелаю тебе в новом году побольше денег, здоровья и успехов в борьбе, чтобы в унике всё было хорошо, военная кафедра далась без проблем, а дорога из Краснознаменска не отнимала половину жизни, особенно когда к первой паре.\n\nНу и сыну фермера желаю побольше урожая, чтобы Ларгус исправно развозил заказы, а Тигго радовал и не требовал лишних вложений))\n\nНадеюсь, со снегом в этом году всё-таки повезёт и получится выбраться в Сорочаны покататься на сноубордах, а то без снега можно будет только жопой по асфальту проехаться 😂\n\nС праздником тебя! Чтобы всё получалось, денег было побольше, проблем поменьше и настроение всегда было отличное!! 🥳🎄'},
+    {id:'liza',names:['Лиза'],role:'',category:'friend',text:''}
+  ],
+  generic:{openings:['Ну что, с Новым годом тебя, {name}! 🎉','С наступившим 2027-м, {name}! Вот и ещё один год начался))','{name}, с Новым годом!! 🥳 Надеюсь, праздники проходят отлично.'],middle:['Желаю тебе побольше здоровья, денег и спокойствия, чтобы всё задуманное постепенно получалось, а всякие проблемы не задерживались надолго.','Пусть в новом году будет больше классных событий, интересных поездок, хороших людей рядом и поводов собой гордиться. И конечно, чтобы кеш водился, куда же без него 😁','Желаю, чтобы учёба и работа не выносили мозг, планы не откладывались на потом, а свободного времени и сил хватало на всё, что тебе действительно нравится.','Пусть этот год принесёт побольше приятных сюрпризов, новых впечатлений и возможностей. Чтобы всё важное складывалось удачно, а ненужная суета проходила мимо.'],endings:['Короче, не болей, не пропадай и пусть год будет реально хорошим!! 🎄','Хорошенько отмечай, береги себя и пусть поводов для радости будет побольше! 🥳','С праздником! Желаю отличного настроения и чтобы всё было как надо!! ✨'],signs:['']}
+};
+const CARD_DESIGNS=[
+ ['midnight-pine','#102d2b','#d9c99d','#f4e7c9','pine'],['blue-hour','#173b59','#e6d5aa','#f8f0df','moon'],['winter-village','#34465b','#f1d5a1','#fff3dc','village'],['golden-forest','#35452f','#e9c78b','#fff1d2','pine'],['northern-lights','#153e48','#c5e1d5','#f2f1e7','aurora'],['red-noel','#692f32','#e9c98f','#fff0d6','bells'],['snowy-mountains','#536e80','#e8d8ba','#fff8eb','mountain'],['frosted-window','#31475a','#d7dce0','#fff8ec','window'],['starry-night','#1c2948','#e7c987','#fff2d6','stars'],['evergreen','#1b4038','#e7c17f','#fff0d2','pine'],['candlelight','#60443a','#f0c98e','#fff0d9','candle'],['winter-post','#455b65','#e6d5b5','#fff5e3','village'],['crystal-snow','#355b6c','#e4e6d8','#fff8eb','snow'],['holiday-ornament','#6c3e42','#e7c38a','#fff0d7','ornament'],['frozen-lake','#285065','#d8e6e5','#fff6e6','mountain'],['quiet-evening','#373d53','#dfc8a0','#fff0db','moon'],['golden-star','#524331','#f0d48e','#fff1d4','stars'],['blue-spruce','#1e4b50','#c9d9c9','#f5f0df','pine'],['winter-bloom','#6a5361','#e9cda6','#fff0e2','bells'],['first-snow','#566b72','#e9e2d4','#fff9ec','snow']
 ];
-
-const GENERIC_OPENINGS = [
-  "Ну что, с Новым годом тебя!",
-  "С наступившим! Надеюсь, ты уже успел поймать праздничный вайб.",
-  "Вот и новый год. Самое время оставить лишнее в прошлом и двигаться дальше."
+const DELIVERY=[
+ {id:'hedgehog',title:'Срочная доставка от ёжика',sub:'Курьер немного колючий, но письмо целое.'},
+ {id:'owl',title:'Ночная почта уже здесь',sub:'Сова нашла дорогу даже сквозь метель.'},
+ {id:'pigeon',title:'Письмо с особой доставкой',sub:'Пернатый курьер прилетел лично к тебе.'},
+ {id:'train',title:'Новогодний экспресс',sub:'Твой вагон прибыл на заснеженную станцию.'},
+ {id:'portal',title:'Доставка вне расписания',sub:'Письмо только что прошло сквозь маленький портал.'},
+ {id:'snowman',title:'Снеговик-почтальон на месте',sub:'Похоже, у него для тебя кое-что важное.'},
+ {id:'parcel',title:'Посылка из зимней мастерской',sub:'На коробке написано только одно: «Тебе». '}
 ];
-const GENERIC_WISHES = [
-  "Желаю побольше поводов улыбаться, классных возможностей и людей, с которыми можно быть собой.",
-  "Пусть планы постепенно становятся реальностью, деньги приходят вовремя, а проблемы решаются без лишнего квеста.",
-  "Пусть впереди будет больше хороших новостей, спонтанных приключений и моментов, которые захочется запомнить."
+const OPEN_METHODS=[
+ {id:'wax',title:'Сними восковую печать',instruction:'Проведи пальцем или мышью по кругу печати, не отрываясь.',caption:'Обведи печать по контуру'},
+ {id:'ribbon',title:'Развяжи праздничную ленту',instruction:'Потяни золотой кончик ленты вправо, будто развязываешь узел.',caption:'Потяни ленту вправо'},
+ {id:'tear',title:'Аккуратно разорви край',instruction:'Сделай уверенный свайп слева направо, чтобы разорвать бумажный край.',caption:'Свайпни слева направо'},
+ {id:'cut',title:'Пройди по пунктирной линии',instruction:'Проведи по пунктиру от одного края до другого.',caption:'Повтори линию одним движением'},
+ {id:'magic',title:'Разбуди магическую печать',instruction:'Коснись печати и удерживай, пока вокруг неё не соберётся свет.',caption:'Удерживай прикосновение'},
+ {id:'warm',title:'Согрей письмо',instruction:'Прикоснись к конверту и удерживай 30 секунд. Тепло постепенно растопит печать.',caption:'Удерживай 30 секунд'}
 ];
-const GENERIC_ENDINGS = [
-  "Короче, пусть год будет реально хорошим. Береги себя и своих.",
-  "Пусть всё важное получается, а ненужное проходит мимо. Хорошего тебе года!",
-  "Залетай в новый год красиво. Без лишнего негатива, зато с хорошим настроением!"
-];
-
-const $ = (id) => document.getElementById(id);
-const screens = ["welcome", "delivery", "card-screen", "letter-screen"];
-let currentGreeting = "";
-let dragStartY = null;
-let opened = false;
-
-function normalizeName(value) {
-  return value.toLocaleLowerCase("ru-RU")
-    .replace(/ё/g, "е")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zа-я0-9]/gi, "");
+const $=id=>document.getElementById(id);let data=loadData(),sourceData=clone(DEFAULT_DATA),externalDataReady=Promise.resolve(),person=null,greeting='',visitorName='',deliveryTimer=null,method=null,progress=0,down=null,opened=false,cardDesign=null;
+function clone(x){return JSON.parse(JSON.stringify(x))}function isValidData(d){return !!(d&&Array.isArray(d.people)&&d.people.every(p=>p&&typeof p.id==='string'&&Array.isArray(p.names)&&p.names.length>0)&&d.generic&&['openings','middle','endings'].every(k=>Array.isArray(d.generic[k])&&d.generic[k].length>0)&&Array.isArray(d.generic.signs))}function loadData(){try{const d=JSON.parse(localStorage.getItem(DATA_KEY));return isValidData(d)?d:clone(DEFAULT_DATA)}catch{return clone(DEFAULT_DATA)}}function saveData(){localStorage.setItem(DATA_KEY,JSON.stringify(data))}
+function norm(s){return String(s||'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zа-я0-9]/gi,'')}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}function matchPerson(name){const key=norm(name);return data.people.find(p=>p.names.some(n=>norm(n)===key))||null}
+function genericGreeting(name){const g=data.generic;const clean=name.trim().replace(/\s+/g,' ');const intro=pick(g.openings).replaceAll('{name}',clean);return `${intro}\n\n${pick(g.middle)}\n\n${pick(g.endings)}`}
+function greetingForSonya(){const g=data.generic;return `${pick(g.openings).replaceAll('{name}','Сонь')}\n\n${pick(g.middle)}\n\n${pick(g.endings)}`}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('hidden',x.id!==id));window.scrollTo({top:0,behavior:'smooth'})}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function makeSnow(){for(let i=0;i<78;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(9+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*22)+'s';f.style.opacity=.2+Math.random()*.65;f.style.width=f.style.height=(1+Math.random()*3)+'px';$('snow').appendChild(f)}for(let i=0;i<30;i++){const light=document.createElement('i');light.style.cssText=`position:absolute;left:${15+Math.random()*70}%;top:${20+Math.random()*58}%;width:4px;height:4px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 9px 3px #f4d28b88;animation:twinkle ${1.2+Math.random()*2}s ease-in-out ${Math.random()*2}s infinite alternate`;light.className='tree-light-dot';$('tree-lights').appendChild(light)}}
+function makeCourier(type){const shared=`<defs><radialGradient id="g"><stop stop-color="#ffe9ad" stop-opacity=".9"/><stop offset="1" stop-color="#e5b967" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f5d99e"/><stop offset="1" stop-color="#9e7040"/></linearGradient></defs>`;let art='';
+ if(type==='hedgehog')art=`<g class="moving"><ellipse cx="160" cy="200" rx="105" ry="25" fill="#000" opacity=".22"/><path d="M65 166 Q58 110 102 83 L117 118 130 72 145 116 165 65 174 119 197 80 202 130 224 106 224 161Z" fill="#76523a" stroke="#d7b17c" stroke-width="3"/><ellipse cx="155" cy="170" rx="92" ry="54" fill="#b78b5e"/><ellipse cx="205" cy="157" rx="45" ry="37" fill="#d9b88c"/><circle cx="223" cy="148" r="5" fill="#171717"/><circle cx="244" cy="163" r="8" fill="#3b2420"/><path d="M95 199q-6 19 8 22m97-17q5 18 18 15" fill="none" stroke="#4b3529" stroke-width="9" stroke-linecap="round"/><rect x="118" y="94" width="78" height="58" rx="5" fill="#e9d8b8" stroke="#a77b48" stroke-width="3" transform="rotate(-8 118 94)"/><path d="M132 108h46m-46 10h34" stroke="#a17a4b" stroke-width="3"/></g>`;
+ else if(type==='owl')art=`<g class="moving"><ellipse cx="160" cy="210" rx="75" ry="16" fill="#000" opacity=".25"/><path d="M95 90L82 39l50 30M225 90l13-51-51 31" fill="#a17a50" stroke="#e1c28e" stroke-width="5"/><ellipse cx="160" cy="143" rx="76" ry="91" fill="#8c6545"/><ellipse cx="160" cy="157" rx="60" ry="68" fill="#d9c49b"/><circle cx="133" cy="128" r="24" fill="#f2e7ca"/><circle cx="188" cy="128" r="24" fill="#f2e7ca"/><circle cx="133" cy="128" r="10" fill="#202b2a"/><circle cx="188" cy="128" r="10" fill="#202b2a"/><path d="M153 145l12 0-6 15Z" fill="#d59b50"/><path d="M123 205l-13 22m87-22 13 22" stroke="#d59b50" stroke-width="7" stroke-linecap="round"/><rect x="137" y="177" width="48" height="33" rx="3" fill="#f0dfbe" stroke="#a77b48" stroke-width="2"/></g>`;
+ else if(type==='pigeon')art=`<g class="moving"><ellipse cx="165" cy="212" rx="82" ry="16" fill="#000" opacity=".22"/><path d="M92 159q-12-52 40-68 53-18 83 32-35-9-53 28-23 42-70 8Z" fill="#8da8a2" stroke="#d5ded2" stroke-width="3"/><ellipse cx="164" cy="153" rx="67" ry="42" fill="#9fb7ae"/><path d="M125 148q33-44 66-8-22 4-28 34-24-5-38-26Z" fill="#627e7b"/><circle cx="218" cy="112" r="29" fill="#9fb7ae"/><circle cx="226" cy="108" r="5" fill="#17201f"/><path d="M245 115l31 10-29 9" fill="#d9a65f"/><path d="M140 185v24m38-23v23" stroke="#d9a65f" stroke-width="5"/><rect x="134" y="72" width="57" height="39" rx="3" fill="#f3e5c7" stroke="#b58d57" stroke-width="2" transform="rotate(-9 134 72)"/></g>`;
+ else if(type==='train')art=`<g class="moving"><path d="M28 178h265" stroke="#d8c99e" stroke-width="4"/><g transform="translate(42 80)"><rect x="0" y="0" width="204" height="105" rx="13" fill="#254b49" stroke="#d9c18d" stroke-width="4"/><rect x="18" y="18" width="43" height="36" rx="5" fill="#f3dba0"/><rect x="78" y="18" width="43" height="36" rx="5" fill="#f3dba0"/><rect x="138" y="18" width="43" height="36" rx="5" fill="#f3dba0"/><path d="M18 72h166" stroke="#d5b47b" stroke-width="5"/><circle cx="45" cy="108" r="18" fill="#1c2526" stroke="#d9c18d" stroke-width="5"/><circle cx="170" cy="108" r="18" fill="#1c2526" stroke="#d9c18d" stroke-width="5"/><path d="M90 0q-10-25 9-35 22 17 5 35" fill="#d4d8d0" opacity=".55"/></g></g>`;
+ else if(type==='portal')art=`<g class="moving"><ellipse cx="160" cy="155" rx="112" ry="120" fill="url(#g)" class="glow"/><ellipse cx="160" cy="154" rx="77" ry="105" fill="none" stroke="#f2d89e" stroke-width="5" stroke-dasharray="12 9"/><ellipse cx="160" cy="154" rx="56" ry="84" fill="#a9d8c8" opacity=".18"/><path d="M120 166l40-57 40 57-40 42Z" fill="#f3dfb2" opacity=".9"/><rect x="130" y="163" width="60" height="41" rx="4" fill="#f2e4c8" stroke="#ad834e" stroke-width="3"/></g>`;
+ else if(type==='snowman')art=`<g class="moving"><ellipse cx="160" cy="214" rx="72" ry="14" fill="#000" opacity=".2"/><circle cx="160" cy="165" r="62" fill="#e6ece7" stroke="#afc4c0" stroke-width="3"/><circle cx="160" cy="91" r="42" fill="#f0f3ed" stroke="#afc4c0" stroke-width="3"/><circle cx="146" cy="84" r="5" fill="#1c2929"/><circle cx="175" cy="84" r="5" fill="#1c2929"/><path d="M160 94l40 9-40 10" fill="#d78e4f"/><path d="M143 116q17 14 34 0" fill="none" stroke="#8c5141" stroke-width="3"/><path d="M125 42h70l-9-27h-52Z" fill="#253d3b" stroke="#d7bd88" stroke-width="3"/><path d="M99 160l-45-24m111 24 48-25" stroke="#76563b" stroke-width="6" stroke-linecap="round"/><rect x="128" y="144" width="64" height="45" rx="3" fill="#f2e4c8" stroke="#a77b48" stroke-width="3"/></g>`;
+ else art=`<g class="moving"><ellipse cx="160" cy="210" rx="90" ry="16" fill="#000" opacity=".22"/><rect x="78" y="72" width="164" height="126" rx="9" fill="#b98b56" stroke="#e7c98e" stroke-width="5"/><path d="M78 105h164M160 72v126" stroke="#f0d9a9" stroke-width="9"/><path d="M160 72q-56-65-70-15-6 35 70 15 76 20 70-15-14-50-70 15Z" fill="#d8b77c" stroke="#f2dfb5" stroke-width="3"/><rect x="122" y="124" width="76" height="49" rx="4" fill="#f3e6cb"/><path d="M135 139h50m-50 10h35" stroke="#a57b4a" stroke-width="3"/></g>`;
+ return `<svg class="courier-svg courier-${type}" viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">${shared}<circle class="glow" cx="160" cy="135" r="125" fill="url(#g)"/>${art}</svg>`;
 }
-function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
-function findPerson(name) {
-  const key = normalizeName(name);
-  if (!key) return null;
-  return PEOPLE.find(person => person.names.some(alias => normalizeName(alias) === key)) || null;
-}
-function makeGenericGreeting(name) {
-  const greetingName = name.trim().replace(/\s+/g, " ");
-  return `${pick(GENERIC_OPENINGS)}${greetingName ? `, ${greetingName}` : ""}!\n\n${pick(GENERIC_WISHES)}\n\n${pick(GENERIC_ENDINGS)}`;
-}
-function showScreen(id) {
-  screens.forEach(screen => $(screen).classList.toggle("hidden", screen !== id));
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-function toast(message) {
-  $("toast").textContent = message;
-  $("toast").classList.add("show");
-  setTimeout(() => $("toast").classList.remove("show"), 2300);
-}
-function makeSnow() {
-  const snow = $("snow");
-  for (let i = 0; i < 65; i++) {
-    const flake = document.createElement("i");
-    flake.className = "flake";
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.animationDuration = `${7 + Math.random() * 13}s`;
-    flake.style.animationDelay = `${-Math.random() * 18}s`;
-    flake.style.opacity = `${.2 + Math.random() * .65}`;
-    flake.style.width = flake.style.height = `${1 + Math.random() * 3}px`;
-    snow.appendChild(flake);
-  }
-}
-function beginDelivery() {
-  const courierTypes = [
-    { icon: "🌀", title: "Небольшая пространственная доставка", subtitle: "Похоже, письмо только что прибыло через портал." },
-    { icon: "🕊️", title: "Почта работает даже в праздники", subtitle: "Пернатый курьер доставил кое-что лично для тебя." },
-    { icon: "🦔", title: "Срочная доставка от ёжика", subtitle: "Курьер немного колючий, но письмо целое." },
-    { icon: "✨", title: "Маленькое новогоднее чудо", subtitle: "Письмо спустилось прямо с зимнего неба." }
-  ];
-  const delivery = pick(courierTypes);
-  $("delivery-title").textContent = delivery.title;
-  $("delivery-subtitle").textContent = delivery.subtitle;
-  $("courier").textContent = delivery.icon;
-  $("courier").classList.remove("arrive");
-  $("envelope").classList.remove("show", "open");
-  $("open-controls").classList.add("hidden");
-  $("interaction-hint").textContent = "Курьер уже доставил письмо. Нажми на конверт.";
-  showScreen("delivery");
-  setTimeout(() => {
-    $("courier").classList.add("arrive");
-    setTimeout(() => $("envelope").classList.add("show"), 650);
-  }, 250);
-}
-function openEnvelope() {
-  if (opened) return;
-  opened = true;
-  $("envelope").classList.add("open");
-  $("interaction-hint").textContent = "Печать снята. Письмо внутри!";
-  $("open-controls").classList.add("hidden");
-  setTimeout(() => {
-    showScreen("card-screen");
-    setTimeout(() => $("greeting-card").classList.add("ready"), 250);
-  }, 950);
-}
-function extractCard() {
-  $("greeting-card").classList.add("ready");
-  $("greeting-card").animate([
-    { transform: "translateY(0) scale(1)", opacity: 1 },
-    { transform: "translateY(-180px) scale(1.06)", opacity: 1 },
-    { transform: "translateY(-15px) scale(1)", opacity: 1 }
-  ], { duration: 1000, easing: "cubic-bezier(.2,.8,.2,1)" });
-  setTimeout(() => {
-    $("letter-body").textContent = currentGreeting;
-    showScreen("letter-screen");
-  }, 950);
-}
-
-$("name-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const rawName = $("name-input").value.trim();
-  if (!normalizeName(rawName)) { toast("Напиши, пожалуйста, имя."); return; }
-  const person = findPerson(rawName);
-  currentGreeting = person ? person.text : makeGenericGreeting(rawName);
-  $("letter-heading").textContent = person ? `С Новым годом, ${rawName}!` : `С Новым годом, ${rawName}!`;
-  opened = false;
-  beginDelivery();
-});
-$("envelope").addEventListener("click", () => {
-  if (!opened) {
-    $("interaction-hint").textContent = "Выбери, как открыть письмо.";
-    $("open-controls").classList.remove("hidden");
-  }
-});
-$("envelope").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("envelope").click(); }
-});
-$("open-button").addEventListener("click", openEnvelope);
-$("tear-button").addEventListener("click", () => {
-  $("envelope").animate([{ transform: "translateX(0) rotate(0)" },{ transform: "translateX(-8px) rotate(-2deg)" },{ transform: "translateX(8px) rotate(2deg)" },{ transform: "translateX(0) rotate(0)" }], {duration:450});
-  setTimeout(openEnvelope, 450);
-});
-$("extract-button").addEventListener("click", extractCard);
-$("greeting-card").addEventListener("pointerdown", (e) => { dragStartY = e.clientY; $("greeting-card").setPointerCapture(e.pointerId); });
-$("greeting-card").addEventListener("pointerup", (e) => {
-  if (dragStartY !== null && dragStartY - e.clientY > 35) extractCard();
-  dragStartY = null;
-});
-$("greeting-card").addEventListener("click", extractCard);
-$("greeting-card").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") extractCard(); });
-$("restart-button").addEventListener("click", () => {
-  $("name-input").value = "";
-  $("courier").classList.remove("arrive");
-  $("envelope").classList.remove("show", "open");
-  $("greeting-card").classList.remove("ready");
-  showScreen("welcome");
-});
-makeSnow();
+function resetDelivery(){clearTimeout(deliveryTimer);$('courier-scene').innerHTML='';$('envelope-wrap').classList.remove('visible');$('envelope').classList.remove('opened');$('open-panel').classList.add('hidden');$('sonya-check').classList.add('hidden');$('delivery-hint').classList.remove('hidden')}
+function beginDelivery(){resetDelivery();const d=pick(DELIVERY);$('delivery-title').textContent=d.title;$('delivery-subtitle').textContent=d.sub;$('courier-scene').innerHTML=makeCourier(d.id);show('delivery');$('delivery-hint').textContent='Курьер уже в пути…';deliveryTimer=setTimeout(()=>{$('courier-scene').innerHTML='';$('envelope-wrap').classList.add('visible');$('delivery-hint').textContent='Письмо доставлено. Теперь оно ждёт твоего прикосновения.';if(person?.id==='sonya_piter'&&!sessionStorage.getItem('sonya_resolved'))showSonyaQuestion();else setupOpening()},3400)}
+function showSonyaQuestion(){$('sonya-check').classList.remove('hidden');$('delivery-hint').classList.add('hidden');$('sonya-answer').focus()}
+function resolveSonya(){const answer=$('sonya-answer').value.trim();if(!answer){toast('Напиши пару слов, пожалуйста.');return}const a=norm(answer);const piter=/питер|петербург|санктпетербург|такояк|раменн|спб/.test(a);if(piter){person=data.people.find(p=>p.id==='sonya_piter');greeting=person.text;sessionStorage.setItem('sonya_resolved','piter');}else if(/дач|шашлык|поход|эрик/.test(a)){person=null;greeting=greetingForSonya();sessionStorage.setItem('sonya_resolved','other');}else{$('sonya-question').innerHTML='Хмм, а в каком городе?';$('sonya-answer').value='';$('sonya-answer').placeholder='Напиши город…';$('sonya-submit').dataset.city='1';$('sonya-answer').focus();return}visitorName='Соня';localStorage.setItem(STORE_KEY,JSON.stringify({locked:true,name:visitorName,greeting,personId:person?.id||null,sonyaResolved:sessionStorage.getItem('sonya_resolved'),completed:false,at:Date.now()}));$('sonya-check').classList.add('hidden');setupOpening()}
+function setupOpening(){if(!greeting)greeting=person?.text||genericGreeting(visitorName);$('delivery-hint').classList.add('hidden');$('open-panel').classList.remove('hidden');const m=pick(OPEN_METHODS);method=m;progress=0;$('method-title').textContent=m.title;$('method-instruction').textContent=m.instruction;$('gesture-caption').textContent=m.caption;$('gesture-progress').style.width='0%';$('gesture-object').textContent=m.id==='ribbon'?'↗':m.id==='tear'?'✂':m.id==='cut'?'⋯':m.id==='warm'?'◌':'✦';$('gesture-object').style.left=m.id==='ribbon'?'25%':'50%';$('gesture-object').style.background=m.id==='ribbon'?'linear-gradient(135deg,#e4c58a,#9b7444)':'';$('gesture-track').style.opacity=m.id==='wax'?'0':'1';$('interaction-zone').dataset.mode=m.id;if(m.id==='warm')$('gesture-caption').textContent='30 секунд тепла · 0%';}
+function updateProgress(v){progress=Math.max(0,Math.min(1,v));$('gesture-progress').style.width=(progress*100)+'%';if(method?.id==='warm'){$('gesture-caption').textContent=`${Math.ceil(progress*30)} секунд тепла · ${Math.round(progress*100)}%`;$('envelope').style.filter=`drop-shadow(0 0 ${Math.round(progress*24)}px rgba(245,174,88,${progress*.9}))`;}}
+function finishOpening(){if(opened)return;opened=true;$('open-panel').classList.add('hidden');$('envelope').classList.add('opened','opened-'+method.id);$('delivery-hint').classList.remove('hidden');$('delivery-hint').textContent='Печать снята. Письмо внутри…';const env=$('envelope');if(method.id==='tear')env.animate([{transform:'translateX(0)'},{transform:'translateX(-8px) rotate(-2deg)'},{transform:'translateX(8px) rotate(2deg)'},{transform:'translateX(0)'}],{duration:500});if(method.id==='wax'||method.id==='magic')$('gesture-object').animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,-50%) scale(2.5) rotate(120deg)',opacity:0}],{duration:700});if(method.id==='ribbon')$('gesture-object').animate([{transform:'translate(-50%,-50%) translateX(0)'},{transform:'translate(-50%,-50%) translateX(180px) rotate(300deg)',opacity:0}],{duration:700});setTimeout(()=>showCard(),1150)}
+function startGesture(e){if(!method||opened)return;down={x:e.clientX,y:e.clientY,t:Date.now(),lastX:e.clientX,lastY:e.clientY,dist:0};$('interaction-zone').setPointerCapture?.(e.pointerId);if(method.id==='magic'||method.id==='warm'){$('gesture-object').classList.add('holding');$('gesture-object').style.boxShadow='0 0 30px 12px #f4d38b77';if(method.id==='magic')startHold(2100);else startHold(30000)}else if(method.id==='wax'){const r=$('interaction-zone').getBoundingClientRect();down.cx=r.left+r.width/2;down.cy=r.top+r.height/2;down.radius=0}}
+let holdTimer=null,holdInterval=null;function startHold(duration){clearInterval(holdInterval);const start=Date.now();holdInterval=setInterval(()=>{if(!down){clearInterval(holdInterval);return}const p=Math.min(1,(Date.now()-start)/duration);updateProgress(p);if(p>=1){clearInterval(holdInterval);down=null;finishOpening()}},50)}
+function moveGesture(e){if(!down||!method||opened)return;const dx=e.clientX-down.lastX,dy=e.clientY-down.lastY;down.dist+=Math.hypot(dx,dy);down.lastX=e.clientX;down.lastY=e.clientY;if(method.id==='wax'){const angle=Math.atan2(e.clientY-down.cy,e.clientX-down.cx);if(down.prev!==undefined){let diff=Math.abs(angle-down.prev);if(diff>Math.PI)diff=2*Math.PI-diff;down.angle=(down.angle||0)+diff;updateProgress((down.angle||0)/(Math.PI*2))}down.prev=angle;$('gesture-object').style.left=(e.clientX-$('interaction-zone').getBoundingClientRect().left)+'px';$('gesture-object').style.top=(e.clientY-$('interaction-zone').getBoundingClientRect().top)+'px';if(progress>=.92){down=null;finishOpening()}}else if(method.id==='ribbon'){const dxTotal=e.clientX-down.x;const p=Math.max(0,Math.min(1,dxTotal/155));updateProgress(p);$('gesture-object').style.left=(25+p*55)+'%';if(p>=1){down=null;finishOpening()}}else if(method.id==='tear'||method.id==='cut'){const r=$('interaction-zone').getBoundingClientRect();const p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));updateProgress(Math.max(progress,p));if(down.dist>45&&p>.86){down=null;finishOpening()}}}
+function endGesture(){if(!down)return;if(method?.id==='magic'||method?.id==='warm'){down=null;clearInterval(holdInterval);$('gesture-object').classList.remove('holding');$('gesture-object').style.boxShadow='';updateProgress(0)}else{if(method?.id==='wax'&&progress>.7){down=null;finishOpening()}else if((method?.id==='tear'||method?.id==='cut')&&down.dist>100&&progress>.7){down=null;finishOpening()}else if(method?.id==='ribbon'&&progress>.7){down=null;finishOpening()}else{down=null;updateProgress(0);$('gesture-object').style.left=method?.id==='ribbon'?'25%':'50%';$('gesture-object').style.top='50%'}}}
+function makeCardSvg(motif){const common=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".15"/><stop offset="1" stop-color="#07131c" stop-opacity=".2"/></linearGradient></defs><rect width="300" height="390" fill="url(#sky)"/>`;let art='';if(['pine','aurora','stars','moon','snow'].includes(motif)){art=`<circle cx="222" cy="92" r="38" fill="${motif==='moon'?'#f1e3bd':'#f3dca5'}" opacity=".85"/><path d="M0 245 Q80 195 150 245T300 230V390H0Z" fill="#071c20" opacity=".45"/><g fill="#102e2b" stroke="#d8c69b" stroke-opacity=".4"><path d="M70 285l48-115 48 115Z"/><path d="M48 335l70-155 70 155Z"/><path d="M165 320l53-130 53 130Z"/></g><path d="M118 180v150m-48-45h96m-77-43h58" stroke="#e9cf95" stroke-width="3" opacity=".55"/><g fill="#f5e0a4"><circle cx="91" cy="254" r="4"/><circle cx="131" cy="280" r="4"/><circle cx="118" cy="221" r="4"/><circle cx="206" cy="271" r="4"/><circle cx="165" cy="300" r="4"/></g>`;if(motif==='aurora')art+=`<path d="M-20 130 Q70 10 150 100T330 70" fill="none" stroke="#a7d7c2" stroke-width="22" opacity=".5"/>`;if(motif==='stars')art+=`<g fill="#fff0c8"><path d="M42 60l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/><path d="M180 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>`;}
+ else if(['village','window'].includes(motif)){art=`<circle cx="220" cy="90" r="37" fill="#f0d9a6" opacity=".8"/><path d="M0 250h300v140H0Z" fill="#0c2930" opacity=".5"/><g fill="#29474a" stroke="#e3d1ad" stroke-width="3"><path d="M22 250v-90l55-42 55 42v90Z"/><path d="M160 250v-115l48-36 48 36v115Z"/></g><g fill="#f4d69a"><rect x="42" y="175" width="20" height="30"/><rect x="88" y="175" width="20" height="30"/><rect x="183" y="159" width="20" height="32"/><rect x="224" y="159" width="20" height="32"/></g><path d="M0 290q80-40 150 0t150-5v105H0Z" fill="#d9e3dd" opacity=".4"/>`;}
+ else if(['mountain'].includes(motif)){art=`<circle cx="218" cy="80" r="36" fill="#f0d9a6"/><path d="M0 270L90 100l80 170 45-95 85 120v95H0Z" fill="#1d4652"/><path d="M65 148l25-48 24 48-23-12Z M197 212l18-37 18 37-18-9Z" fill="#e8e8d9"/><path d="M0 295q85-45 155 0t145-5v100H0Z" fill="#0c2b34"/>`;}
+ else if(['bells','ornament','candle'].includes(motif)){art=`<path d="M0 0h300v390H0Z" fill="#000" opacity=".08"/><path d="M80 0q0 80 70 80t70-80" fill="none" stroke="#d7c18c" stroke-width="4"/><circle cx="150" cy="155" r="68" fill="#d6b77c" stroke="#f1dfb8" stroke-width="5"/><circle cx="150" cy="155" r="51" fill="#8e5143"/><path d="M150 103v104m-52-52h104" stroke="#f1d7a2" stroke-width="4"/><path d="M150 82q-28-45-53-20-10 35 53 20 63 15 53-20-25-25-53 20Z" fill="#e6c88c"/>`;}
+ else art=`<circle cx="150" cy="125" r="70" fill="#f2dca8" opacity=".7"/><path d="M0 255q75-55 150 0t150-5v140H0Z" fill="#173a3e"/><path d="M150 190l-60 105h120Z" fill="#31564e"/><g fill="#f6e1a8"><circle cx="130" cy="250" r="4"/><circle cx="165" cy="270" r="4"/><circle cx="150" cy="225" r="4"/></g>`;
+ return `<svg viewBox="0 0 300 390" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${common}${art}<g fill="#fff" opacity=".55"><circle cx="35" cy="40" r="2"/><circle cx="260" cy="45" r="2"/><circle cx="40" cy="190" r="1.5"/><circle cx="270" cy="230" r="2"/></g></svg>`}
+function applyCardDesign(){cardDesign=pick(CARD_DESIGNS);const [name,bg,glow,text,motif]=cardDesign;const art=$('postcard-art');art.style.setProperty('--card-bg',bg);art.style.setProperty('--card-glow',glow);art.style.setProperty('--card-text',text);art.innerHTML=makeCardSvg(motif);$('flip-front').style.setProperty('--card-bg',bg);$('flip-front').style.setProperty('--card-text',text);$('flip-front').innerHTML=`${makeCardSvg(motif)}<div class="postcard-front-copy"><span class="postcard-kicker">A WISH FOR YOU</span><strong>С Новым<br>годом!</strong><small>2027</small></div>`}
+function showCard(){applyCardDesign();$('postcard').classList.remove('extracted');show('card-screen');$('card-hint').textContent='Зажми открытку и потяни вверх';}
+let cardDown=null;function cardStart(e){if($('postcard').classList.contains('extracted'))return;cardDown={y:e.clientY};$('postcard').setPointerCapture?.(e.pointerId)}function cardMove(e){if(!cardDown)return;const d=cardDown.y-e.clientY;$('postcard').style.transform=`translateY(${Math.max(-20,Math.min(235,235-d))}px) rotate(-1deg)`}function cardEnd(e){if(!cardDown)return;const d=cardDown.y-e.clientY;cardDown=null;if(d>65){$('postcard').style.transform='';$('postcard').classList.add('extracted');$('card-hint').textContent='Готово! Теперь можно раскрыть открытку.';setTimeout(()=>show('reveal-screen'),1050)}else{$('postcard').style.transform='';}}
+let flipDown=null;function flipStart(e){flipDown={x:e.clientX,y:e.clientY};$('flip-card').setPointerCapture?.(e.pointerId)}function flipEnd(e){if(!flipDown)return;const dx=e.clientX-flipDown.x,dy=e.clientY-flipDown.y;flipDown=null;if(Math.abs(dx)>40||Math.abs(dy)>40||e.type==='click'){revealLetter()}}function revealLetter(){if($('flip-card').classList.contains('flipped'))return;$('flip-card').classList.add('flipped');setTimeout(showLetter,850)}
+function showLetter(){const display=visitorName||'друг';$('letter-heading').textContent=`С Новым годом, ${display}!`;const paragraphs=greeting.split('\n\n');$('letter-body').innerHTML=paragraphs.map(p=>`<p>${escapeHtml(p).replace(/\n/g,'<br>')}</p>`).join('');$('letter-sign').textContent=pick(data.generic.signs||[])||'';$('letter-sign').classList.toggle('hidden',!$('letter-sign').textContent.trim());show('letter-screen');const state={locked:true,name:visitorName,greeting,personId:person?.id||null,sonyaResolved:sessionStorage.getItem('sonya_resolved')||null,completed:true,at:Date.now()};localStorage.setItem(STORE_KEY,JSON.stringify(state))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function restoreLock(){try{const s=JSON.parse(localStorage.getItem(STORE_KEY));if(s?.locked){visitorName=s.name;greeting=s.greeting;person=data.people.find(p=>p.id===s.personId)||null;if(s.sonyaResolved)sessionStorage.setItem('sonya_resolved',s.sonyaResolved);if(s.completed){showLetter()}else{beginDelivery()}return true}}catch{}return false}
+$('name-form').addEventListener('submit',async e=>{e.preventDefault();await externalDataReady;if(localStorage.getItem(STORE_KEY)){restoreLock();return}const raw=$('name-input').value.trim().replace(/\s+/g,' ');if(!norm(raw)){toast('Напиши, пожалуйста, имя.');return}visitorName=raw;person=matchPerson(raw);greeting=person?.text||genericGreeting(raw);if(person?.id==='sonya_piter'){sessionStorage.removeItem('sonya_resolved');}else sessionStorage.removeItem('sonya_resolved');localStorage.setItem(STORE_KEY,JSON.stringify({locked:true,name:visitorName,greeting,personId:person?.id||null,completed:false,at:Date.now()}));beginDelivery()});
+$('sonya-submit').addEventListener('click',()=>{if($('sonya-submit').dataset.city==='1'){const city=norm($('sonya-answer').value);if(!city){toast('Напиши город.');return}if(/питер|петербург|санктпетербург|спб/.test(city)){person=data.people.find(p=>p.id==='sonya_piter');greeting=person.text;sessionStorage.setItem('sonya_resolved','piter')}else{person=null;greeting=greetingForSonya();sessionStorage.setItem('sonya_resolved','other')}visitorName='Соня';localStorage.setItem(STORE_KEY,JSON.stringify({locked:true,name:visitorName,greeting,personId:person?.id||null,sonyaResolved:sessionStorage.getItem('sonya_resolved'),completed:false,at:Date.now()}));$('sonya-check').classList.add('hidden');setupOpening();$('sonya-submit').dataset.city=''}else resolveSonya()});$('sonya-answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('sonya-submit').click()});
+$('interaction-zone').addEventListener('pointerdown',startGesture);$('interaction-zone').addEventListener('pointermove',moveGesture);$('interaction-zone').addEventListener('pointerup',endGesture);$('interaction-zone').addEventListener('pointercancel',endGesture);
+$('postcard').addEventListener('pointerdown',cardStart);$('postcard').addEventListener('pointermove',cardMove);$('postcard').addEventListener('pointerup',cardEnd);$('postcard').addEventListener('pointercancel',cardEnd);$('postcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('postcard').classList.add('extracted');setTimeout(()=>show('reveal-screen'),850)}});
+$('flip-card').addEventListener('pointerdown',flipStart);$('flip-card').addEventListener('pointerup',flipEnd);$('flip-card').addEventListener('pointercancel',()=>flipDown=null);$('flip-card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')revealLetter()});$('flip-pull').addEventListener('click',revealLetter);
+// Local editor: hidden via Alt+Shift+A or #admin. It edits browser-local JSON only.
+function renderAdmin(){const list=$('admin-list');list.innerHTML='';$('generic-openings').value=data.generic.openings.join('\n');$('generic-middle').value=data.generic.middle.join('\n');$('generic-endings').value=data.generic.endings.join('\n');$('generic-signs').value=(data.generic.signs||[]).join('\n');data.people.forEach(p=>{const row=document.createElement('div');row.className='admin-row';const label=document.createElement('span');label.textContent=`${p.names[0]} · ${p.role||'без роли'}`;const actions=document.createElement('span');actions.style.display='flex';actions.style.gap='6px';const btn=document.createElement('button');btn.textContent='Изменить';btn.onclick=()=>{$('edit-id').value=p.id;$('edit-names').value=p.names.join(', ');$('edit-role').value=p.role||'';$('edit-category').value=p.category||'friend';$('edit-text').value=p.text||''};const del=document.createElement('button');del.textContent='Удалить';del.onclick=()=>{if(confirm(`Удалить запись «${p.names[0]}»?`)){data.people=data.people.filter(x=>x.id!==p.id);saveData();renderAdmin()}};actions.append(btn,del);row.append(label,actions);list.append(row)})}
+function openAdmin(){renderAdmin();$('admin-panel').classList.remove('hidden')}document.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==='a')openAdmin()});if(location.hash==='#admin')openAdmin();$('admin-close').onclick=()=>$('admin-panel').classList.add('hidden');$('save-person').onclick=()=>{const id=$('edit-id').value.trim(),names=$('edit-names').value.split(',').map(x=>x.trim()).filter(Boolean);if(!id||!names.length){toast('Укажи ID и хотя бы одно имя.');return}const obj={id,names,role:$('edit-role').value.trim(),category:$('edit-category').value.trim()||'friend',text:$('edit-text').value};const i=data.people.findIndex(p=>p.id===id);if(i>=0)data.people[i]=obj;else data.people.push(obj);saveData();renderAdmin();toast('Запись сохранена в этом браузере.')};$('export-json').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='greetings-2027.json';a.click();URL.revokeObjectURL(a.href)};$('import-json').onclick=()=>$('json-file').click();$('json-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!isValidData(parsed))throw new Error('invalid');data=parsed;saveData();renderAdmin();toast('JSON импортирован.')}catch{toast('Не удалось прочитать JSON. Проверь структуру файла.')}e.target.value=''};$('save-generic').onclick=()=>{const next={openings:$('generic-openings').value.split('\n').map(x=>x.trim()).filter(Boolean),middle:$('generic-middle').value.split('\n').map(x=>x.trim()).filter(Boolean),endings:$('generic-endings').value.split('\n').map(x=>x.trim()).filter(Boolean),signs:$('generic-signs').value.split('\n').map(x=>x.trim()).filter(Boolean)};if(![next.openings,next.middle,next.endings].every(a=>a.length)){toast('В каждом разделе должна остаться хотя бы одна строка.');return}data.generic=next;saveData();toast('Универсальные шаблоны сохранены.')};$('reset-data').onclick=()=>{if(confirm('Сбросить локальные изменения и загрузить опубликованный greetings.json?')){localStorage.removeItem(DATA_KEY);data=clone(sourceData);renderAdmin();toast('Загружена исходная база сайта.')}};
+// Background parallax reacts softly to mouse and touch; no UI panel moves.
+let parallaxFrame=0;function moveWorld(x,y){cancelAnimationFrame(parallaxFrame);parallaxFrame=requestAnimationFrame(()=>{const dx=(x/innerWidth-.5)*12,dy=(y/innerHeight-.5)*9;$('world').style.transform=`scale(1.045) translate(${dx}px,${dy}px)`})}window.addEventListener('pointermove',e=>moveWorld(e.clientX,e.clientY),{passive:true});window.addEventListener('pointerleave',()=>$('world').style.transform='scale(1.025)');
+{const hasLocalData=!!localStorage.getItem(DATA_KEY);externalDataReady=fetch('greetings.json').then(r=>r.ok?r.json():null).then(d=>{if(isValidData(d)){sourceData=d;if(!hasLocalData)data=d}}).catch(()=>{});}makeSnow();if(!restoreLock())show('welcome');
