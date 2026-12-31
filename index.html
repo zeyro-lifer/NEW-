@@ -9,13 +9,13 @@
   <div class="world" id="world" aria-hidden="true">
     <div class="aurora aurora-a"></div><div class="aurora aurora-b"></div>
     <div class="moon"></div><div class="forest forest-back"></div><div class="forest forest-front"></div>
-    <div class="main-tree"><div class="tree-star"></div><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="tree-layer l4"></div><div class="tree-trunk"></div><div class="tree-lights" id="tree-lights"></div></div>
+    <div class="main-tree"><div class="tree-trunk"></div><div class="tree-star"></div><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="tree-layer l4"></div><div class="tree-lights" id="tree-lights"></div></div>
     <div class="snow" id="snow"></div><div class="vignette"></div>
   </div>
   <main class="app" id="app">
     <section class="screen welcome" id="welcome">
       <div class="brand-mark"><span></span><span></span><span></span></div>
-      <p class="eyebrow">A SMALL NEW YEAR SURPRISE</p>
+      <p class="eyebrow">НОВОГОДНЯЯ ПОЧТА · 2027</p>
       <h1>Кажется,<br><em>это для тебя.</em></h1>
       <p class="welcome-copy">Я кое-что приготовил. Осталось только узнать, кому адресовано письмо.</p>
       <form class="name-panel" id="name-form">
@@ -28,13 +28,13 @@
     </section>
 
     <section class="screen delivery hidden" id="delivery" aria-live="polite">
-      <p class="eyebrow">A VERY SPECIAL DELIVERY</p><h2 id="delivery-title">Письмо уже в пути</h2><p class="subcopy" id="delivery-subtitle">Кажется, его доставят прямо сюда.</p>
+      <p class="eyebrow">ОСОБАЯ ДОСТАВКА</p><h2 id="delivery-title">Письмо уже в пути</h2><p class="subcopy" id="delivery-subtitle">Кажется, его доставят прямо сюда.</p>
       <div class="delivery-stage" id="delivery-stage">
         <div class="courier-scene" id="courier-scene"></div>
         <div class="envelope-wrap" id="envelope-wrap">
           <div class="envelope-shadow"></div>
           <div class="envelope" id="envelope">
-            <div class="env-paper"></div><div class="env-back"></div><div class="env-letter"></div>
+            <div class="env-back"></div><div class="env-letter" aria-hidden="true"></div>
             <div class="env-front-left"></div><div class="env-front-right"></div><div class="env-front-bottom"></div>
             <div class="env-flap"></div><div class="wax-seal"><span>✦</span></div>
             <div class="env-stamp">A / 27</div>
@@ -60,12 +60,12 @@
     </section>
 
     <section class="screen card-screen hidden" id="card-screen">
-      <p class="eyebrow">A LITTLE KEEPSAKE FOR YOU</p><h2>Твоё новогоднее письмо</h2><p class="subcopy">Открытка уже внутри. Потяни её вверх, чтобы достать.</p>
+      <p class="eyebrow">ПАМЯТНАЯ ОТКРЫТКА</p><h2>Твоё новогоднее письмо</h2><p class="subcopy">Открытка уже внутри. Потяни её вверх, чтобы достать.</p>
       <div class="card-stage" id="card-stage">
         <div class="card-sleeve"></div>
         <div class="postcard" id="postcard" tabindex="0" role="button" aria-label="Потяни открытку вверх">
           <div class="postcard-edge"></div><div class="postcard-art" id="postcard-art"></div>
-          <div class="postcard-front-copy"><span class="postcard-kicker">A WISH FOR YOU</span><strong>С Новым<br>годом!</strong><small>2027</small></div>
+          <div class="postcard-front-copy"><span class="postcard-kicker">С НОВЫМ ГОДОМ</span><strong>С Новым<br>годом!</strong><small>2027</small></div>
           <div class="pull-tab"><span>ПОТЯНИ ВВЕРХ</span><b>↑</b></div>
         </div>
       </div>
@@ -73,7 +73,7 @@
     </section>
 
     <section class="screen reveal-screen hidden" id="reveal-screen">
-      <p class="eyebrow">ONE LAST LITTLE THING</p><h2>Открой открытку</h2><p class="subcopy">Потяни за нижний край или проведи по открытке в сторону.</p>
+      <p class="eyebrow">ЕЩЁ ОДИН СЕКРЕТ</p><h2>Открой открытку</h2><p class="subcopy">Потяни за нижний край или проведи по открытке в сторону.</p>
       <div class="flip-stage" id="flip-stage">
         <div class="flip-card" id="flip-card" tabindex="0" role="button" aria-label="Открыть открытку">
           <div class="flip-face flip-front" id="flip-front"></div>
@@ -85,9 +85,9 @@
     </section>
 
     <section class="screen letter-screen hidden" id="letter-screen">
-      <p class="eyebrow">A MESSAGE JUST FOR YOU</p>
+      <p class="eyebrow">ЛИЧНО ДЛЯ ТЕБЯ</p>
       <article class="letter-paper" id="letter-paper">
-        <div class="letter-ornament top-ornament">✦　✧　✦</div><div class="letter-meta">A LETTER FOR YOU <span>·</span> 2027</div>
+        <div class="letter-ornament top-ornament">✦　✧　✦</div><div class="letter-meta">ЛИЧНОЕ ПИСЬМО <span>·</span> 2027</div>
         <h2 id="letter-heading">С Новым годом!</h2><div class="letter-rule"></div>
         <div class="letter-body" id="letter-body"></div>
         <div class="letter-sign" id="letter-sign"></div>
@@ -98,7 +98,7 @@
   </main>
 
   <aside class="admin-panel hidden" id="admin-panel" aria-label="Локальная панель управления">
-    <div class="admin-head"><div><small>LOCAL EDITOR</small><h2>Управление поздравлениями</h2></div><button id="admin-close" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+    <div class="admin-head"><div><small>ЛОКАЛЬНЫЙ РЕДАКТОР</small><h2>Управление поздравлениями</h2></div><button id="admin-close" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
     <p class="admin-warning">Изменения сохраняются только в этом браузере. Для публикации экспортируй JSON и обнови файл greetings.json в репозитории. Панель скрыта, но не защищена паролем.</p>
     <div class="admin-actions"><button id="export-json" type="button">Экспорт JSON</button><button id="import-json" type="button">Импорт JSON</button><input id="json-file" type="file" accept="application/json" hidden></div>
     <div class="admin-list" id="admin-list"></div>
